@@ -212,11 +212,10 @@
     document.getElementById('hint').classList.add('gone');
     document.getElementById('msg').classList.remove('hide');
     if(anim)burst();
-    try{localStorage.setItem(storeKey,'1');}catch(e){}
   }
   function rewrap(){revealed=false;document.getElementById('hint').classList.remove('gone');
     document.getElementById('msg').classList.add('hide');paint();
-    try{localStorage.removeItem(storeKey);}catch(e){}}
+}
   cv.addEventListener('pointerdown',e=>{drawing=true;last=null;cv.setPointerCapture(e.pointerId);scratch(pos(e));});
   cv.addEventListener('pointermove',e=>{if(drawing)scratch(pos(e));});
   cv.addEventListener('pointerup',()=>{drawing=false;last=null;if(!revealed&&cleared()>.45)reveal();});
@@ -240,8 +239,8 @@
     storeKey='xg26_open_'+p.id;
     try{await document.fonts.load('18px "Iansui"','🎀刮開有驚喜');}catch(e){}
     paint();
-    let opened=false;try{opened=localStorage.getItem(storeKey)==='1';}catch(e){}
-    if(opened)reveal(false);
+    // 每次打開都從「包好」開始；順便清掉舊版留下的已拆開記錄
+    try{Object.keys(localStorage).filter(k=>k.startsWith('xg26_open_')).forEach(k=>localStorage.removeItem(k));}catch(e){}
   }).catch(()=>{document.getElementById('loading').classList.add('gone');document.getElementById('err').classList.remove('gone');});
 })();
 </script>
